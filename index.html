@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdo Rizq | Portfolio</title>
+    <title>Abdo Rizq | تصميم هادئ وأدوات تعمل بدقة</title>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #0b0f19;
-            --bg-card: #131a2a;
-            --bg-card-hover: #1a2338;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --accent-soft: rgba(225, 29, 72, 0.15);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --border: rgba(255, 255, 255, 0.08);
+            --bg-main: #0b1914;
+            --bg-surface: #12241d;
+            --bg-surface-hover: #172e25;
+            --bg-pill: rgba(22, 43, 35, 0.85);
+            --text-primary: #f4f7f5;
+            --text-secondary: #8fa89e;
+            --accent-ivory: #f4f7f5;
+            --accent-ivory-text: #0b1914;
+            --border: rgba(244, 247, 245, 0.08);
+            --border-hover: rgba(244, 247, 245, 0.22);
         }
 
         * {
@@ -32,8 +33,9 @@
             background-color: var(--bg-main);
             color: var(--text-primary);
             font-family: 'Cairo', sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
             overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, rgba(34, 84, 65, 0.28) 0%, transparent 60%);
         }
 
         html[lang="en"] body {
@@ -41,418 +43,660 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
 
-        /* Navbar */
+        /* Floating Pill Navbar */
         header {
             position: sticky;
-            top: 0;
+            top: 18px;
             z-index: 100;
-            background: rgba(11, 15, 25, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
         }
 
         nav {
+            max-width: 1080px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
+            height: 60px;
         }
 
         .logo {
-            font-size: 1.4rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--text-primary);
             text-decoration: none;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
 
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
+        .nav-pill {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 6px;
+            background: var(--bg-pill);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
 
-        .nav-links a {
+        .nav-pill a {
             color: var(--text-secondary);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
+            font-size: 0.88rem;
+            padding: 6px 16px;
+            border-radius: 40px;
+            transition: all 0.25s;
         }
 
-        .nav-links a:hover {
+        .nav-pill a:hover,
+        .nav-pill a.active-link {
+            background: rgba(244, 247, 245, 0.12);
             color: var(--text-primary);
         }
 
         .lang-btn {
-            background: var(--bg-card);
+            background: rgba(244, 247, 245, 0.06);
             color: var(--text-primary);
             border: 1px solid var(--border);
-            padding: 6px 14px;
-            border-radius: 8px;
+            padding: 7px 16px;
+            border-radius: 40px;
             cursor: pointer;
             font-weight: 700;
             font-family: inherit;
-            font-size: 0.85rem;
-            transition: all 0.2s;
+            font-size: 0.82rem;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s, border-color 0.25s;
         }
 
         .lang-btn:hover {
-            border-color: var(--accent);
-            background: var(--accent-soft);
+            background: rgba(244, 247, 245, 0.15);
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .lang-btn:active {
+            transform: scale(0.95);
         }
 
         /* Hero Section */
         .hero {
-            padding: 90px 0 70px;
+            padding: 85px 0 60px;
             text-align: center;
-            position: relative;
         }
 
         .badge {
             display: inline-block;
-            background: var(--accent-soft);
-            color: #fb7185;
-            padding: 6px 16px;
+            background: rgba(244, 247, 245, 0.05);
+            color: var(--text-secondary);
+            padding: 6px 18px;
             border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            border: 1px solid rgba(225, 29, 72, 0.3);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
         }
 
         .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
             font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 16px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, #fb7185, #e11d48);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            line-height: 1.22;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
         }
 
         .hero p {
-            max-width: 650px;
-            margin: 0 auto 32px;
+            max-width: 620px;
+            margin: 0 auto 36px;
             color: var(--text-secondary);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
         }
 
         .hero-btns {
             display: flex;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         .btn {
             padding: 12px 28px;
-            border-radius: 10px;
+            border-radius: 50px;
             font-weight: 700;
             text-decoration: none;
-            font-size: 1rem;
-            transition: all 0.25s;
+            font-size: 0.94rem;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s, box-shadow 0.25s, border-color 0.25s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
+            will-change: transform;
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.3);
+        .btn:hover {
+            transform: scale(1.04) translateY(-2px);
         }
 
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
+        .btn:active {
+            transform: scale(0.96);
         }
 
-        .btn-outline {
-            background: var(--bg-card);
+        .btn-ivory {
+            background: var(--accent-ivory);
+            color: var(--accent-ivory-text);
+            border: 1px solid var(--accent-ivory);
+        }
+
+        .btn-ivory:hover {
+            box-shadow: 0 10px 25px rgba(244, 247, 245, 0.15);
+        }
+
+        .btn-ghost {
+            background: rgba(244, 247, 245, 0.04);
             color: var(--text-primary);
             border: 1px solid var(--border);
         }
 
-        .btn-outline:hover {
-            border-color: var(--text-secondary);
-            transform: translateY(-2px);
+        .btn-ghost:hover {
+            background: rgba(244, 247, 245, 0.1);
+            border-color: var(--border-hover);
         }
 
-        /* Sections */
-        section {
-            padding: 70px 0;
+        /* Interactive Pop Animation for Cards (Desktop Hover + Touch + Mobile Scroll Spotlight) */
+        .pop-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
         }
 
-        .section-header {
-            margin-bottom: 40px;
+        .pop-card:hover {
+            transform: scale(1.035) translateY(-5px);
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
         }
 
-        .section-header h2 {
-            font-size: 1.9rem;
-            font-weight: 800;
-            margin-bottom: 8px;
+        .pop-card:active,
+        .pop-card.is-touched {
+            transform: scale(0.97);
         }
 
-        .section-header p {
+        .pop-card.in-focus {
+            transform: scale(1.035);
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38);
+        }
+
+        /* Featured 3D Showcase Banner */
+        .featured-3d-section {
+            padding: 20px 0 65px;
+        }
+
+        .featured-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            align-items: center;
+            box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.45);
+        }
+
+        @media (max-width: 820px) {
+            .featured-card {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+        }
+
+        .featured-info .mini-tag {
+            font-size: 0.82rem;
             color: var(--text-secondary);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
         }
 
-        /* Filter Tabs */
-        .tabs {
+        .featured-info h2 {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 800;
+            line-height: 1.28;
+            margin-bottom: 14px;
+        }
+
+        .featured-info p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            margin-bottom: 24px;
+        }
+
+        .pouch-switcher {
             display: flex;
             gap: 10px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
         }
 
-        .tab-btn {
-            background: var(--bg-card);
-            color: var(--text-secondary);
-            border: 1px solid var(--border);
-            padding: 8px 20px;
-            border-radius: 8px;
+        .pouch-btn {
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
             font-family: inherit;
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--accent);
-            color: #fff;
-            border-color: var(--accent);
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            background: var(--bg-card);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s, color 0.22s;
             border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.3s;
-            display: flex;
-            flex-direction: column;
+            background: rgba(244, 247, 245, 0.04);
+            color: var(--text-secondary);
         }
 
-        .project-card:hover {
-            transform: translateY(-5px);
-            background: var(--bg-card-hover);
-            border-color: rgba(225, 29, 72, 0.4);
+        .pouch-btn:hover {
+            transform: scale(1.04);
         }
 
-        .project-thumb {
-            height: 230px;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .pouch-btn:active {
+            transform: scale(0.95);
+        }
+
+        .pouch-btn.active-pouch {
+            background: var(--accent-ivory);
+            color: var(--accent-ivory-text);
+            border-color: var(--accent-ivory);
+        }
+
+        .viewer-stage {
+            height: 360px;
+            background: radial-gradient(circle at center, #1b362c 0%, #0d1d17 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
             position: relative;
             overflow: hidden;
-            border-bottom: 1px solid var(--border);
         }
 
-        .project-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .thumb-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-secondary);
-        }
-
-        .thumb-placeholder span {
-            font-size: 3rem;
-        }
-
-        .thumb-placeholder small {
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-        }
-
-        .thumb-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(11, 15, 25, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-            cursor: pointer;
-        }
-
-        .project-card:hover .thumb-overlay {
-            background: rgba(11, 15, 25, 0.2);
-        }
-
-        .gallery-indicator {
-            background: rgba(0, 0, 0, 0.75);
-            color: #fff;
-            padding: 7px 16px;
-            border-radius: 30px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.2);
-            pointer-events: none;
-        }
-
-        .project-tag {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(11, 15, 25, 0.88);
-            color: #fb7185;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            border: 1px solid var(--border);
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        html[lang="en"] .project-tag {
-            right: auto;
-            left: 12px;
-        }
-
-        /* 3D Viewer Controls */
         .dim-toggle-btn {
             position: absolute;
-            bottom: 12px;
-            left: 12px;
-            background: rgba(11, 15, 25, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #fff;
-            padding: 6px 12px;
-            border-radius: 8px;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(11, 25, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 7px 14px;
+            border-radius: 50px;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
             font-weight: 700;
-            z-index: 10;
-            transition: all 0.2s;
+            z-index: 20;
+            transition: transform 0.2s, background 0.2s, color 0.2s;
         }
 
         .dim-toggle-btn:hover {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: var(--accent-ivory);
+            color: var(--accent-ivory-text);
+            transform: scale(1.05);
+        }
+
+        .dim-toggle-btn:active {
+            transform: scale(0.95);
         }
 
         .dim-overlay {
             display: none;
             position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(11, 15, 25, 0.92);
-            border: 1px solid var(--accent);
-            padding: 10px 14px;
-            border-radius: 10px;
+            top: 14px;
+            right: 14px;
+            background: rgba(11, 25, 20, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-hover);
+            padding: 12px 16px;
+            border-radius: 14px;
             font-size: 0.82rem;
-            color: #fff;
-            text-align: right;
-            pointer-events: none;
-            line-height: 1.6;
-            z-index: 10;
+            color: var(--text-primary);
+            line-height: 1.65;
+            z-index: 20;
         }
 
-        html[lang="en"] .dim-overlay {
+        /* Projects Section */
+        section {
+            padding: 55px 0;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-top h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .section-top p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .filter-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: transform 0.2s, background 0.2s, color 0.2s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(244, 247, 245, 0.08);
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 3-Column Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        .project-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-visual {
+            height: 190px;
+            background: #0d1d17;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .project-card:hover .card-visual img,
+        .project-card.in-focus .card-visual img {
+            transform: scale(1.06);
+        }
+
+        /* Code Snippet Visual */
+        .code-preview {
+            width: 100%;
+            height: 100%;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: ltr;
             text-align: left;
-            left: auto;
-            right: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #9ec5b6;
+            background: linear-gradient(145deg, #0d1d17, #11261e);
         }
 
-        .project-body {
-            padding: 22px;
+        .code-preview span.kw { color: #6ee7b7; }
+        .code-preview span.fn { color: #f4f7f5; font-weight: 600; }
+
+        /* Mini Chart Visual */
+        .chart-preview {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 12px;
+            background: linear-gradient(145deg, #0d1d17, #12261f);
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 95px;
+            padding: 0 12px;
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 6px 6px 2px 2px;
+            background: #34d399;
+        }
+
+        .bar.alt { background: #fb7185; }
+        .bar.muted { background: #3b82f6; }
+
+        .card-body {
+            padding: 20px 22px 22px;
             flex: 1;
             display: flex;
             flex-direction: column;
         }
 
-        .project-body h3 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-            font-weight: 700;
+        .card-category {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 6px;
         }
 
-        .project-body p {
+        .card-body h3 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .card-body p {
             color: var(--text-secondary);
-            font-size: 0.92rem;
-            margin-bottom: 20px;
+            font-size: 0.87rem;
+            margin-bottom: 18px;
             flex: 1;
         }
 
-        .project-tech {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .tech-pill {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-secondary);
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 600;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            width: 100%;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.05);
+        .card-action {
             color: var(--text-primary);
             text-decoration: none;
-            border-radius: 8px;
-            font-family: inherit;
+            font-size: 0.86rem;
             font-weight: 700;
-            font-size: 0.9rem;
-            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .card-action:hover {
+            opacity: 0.8;
+            transform: translateX(-3px);
+        }
+
+        html[lang="en"] .card-action:hover {
+            transform: translateX(3px);
+        }
+
+        /* 2D Library Grid */
+        .gallery-2d-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .design-2d-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
             cursor: pointer;
-            border: none;
-            outline: none;
         }
 
-        .project-link:hover {
-            background: var(--accent);
+        .design-2d-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Lightbox Gallery Modal */
+        .design-2d-card:hover img,
+        .design-2d-card.in-focus img {
+            transform: scale(1.06);
+        }
+
+        .design-2d-info {
+            padding: 15px 18px;
+        }
+
+        .design-2d-info span {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .design-2d-info h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        /* About Card */
+        .about-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        @media (max-width: 720px) {
+            .about-card {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 28px 22px;
+            }
+            .nav-pill a { padding: 6px 10px; font-size: 0.8rem; }
+        }
+
+        .about-text h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            max-width: 660px;
+        }
+
+        .avatar-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #0d1d17;
+            border: 1px solid var(--border-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            padding: 10px;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .about-card:hover .avatar-circle {
+            transform: scale(1.06);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Strip */
+        .contact-box {
+            margin-top: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        /* Lightbox */
         .lightbox {
             position: fixed;
             inset: 0;
-            background: rgba(7, 10, 18, 0.95);
-            backdrop-filter: blur(8px);
+            background: rgba(6, 15, 12, 0.95);
+            backdrop-filter: blur(10px);
             z-index: 1000;
             display: flex;
             flex-direction: column;
@@ -460,7 +704,7 @@
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s;
+            transition: opacity 0.25s;
             padding: 20px;
         }
 
@@ -471,420 +715,310 @@
 
         .lightbox-close {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.1);
+            top: 22px;
+            right: 22px;
+            background: rgba(244, 247, 245, 0.1);
+            border: 1px solid var(--border);
             color: #fff;
-            font-size: 1.5rem;
-            width: 45px;
-            height: 45px;
+            font-size: 1.4rem;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
+            transition: transform 0.2s, background 0.2s;
         }
 
         .lightbox-close:hover {
-            background: var(--accent);
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 800px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .lightbox-img-wrapper {
-            position: relative;
-            width: 100%;
-            max-height: 70vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            transform: scale(1.08);
+            background: rgba(244, 247, 245, 0.2);
         }
 
         .lightbox-img {
-            max-width: 100%;
-            max-height: 70vh;
-            object-fit: contain;
-            border-radius: 8px;
+            max-width: 90%;
+            max-height: 72vh;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
         }
 
         .lightbox-caption {
             text-align: center;
             margin-top: 16px;
-            max-width: 600px;
         }
 
-        .lightbox-caption h4 {
-            font-size: 1.25rem;
-            margin-bottom: 6px;
-            color: var(--text-primary);
-        }
-
-        .lightbox-caption p {
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-        }
+        .lightbox-caption h4 { font-size: 1.15rem; margin-bottom: 4px; }
+        .lightbox-caption p { color: var(--text-secondary); font-size: 0.9rem; }
 
         .lightbox-nav {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(22, 43, 35, 0.85);
+            border: 1px solid var(--border);
             color: #fff;
-            width: 50px;
-            height: 50px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
             font-size: 1.5rem;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            z-index: 10;
+            transition: transform 0.2s, background 0.2s;
         }
-
-        .lightbox-prev { left: 20px; }
-        .lightbox-next { right: 20px; }
 
         .lightbox-nav:hover {
-            background: var(--accent);
-            border-color: var(--accent);
+            transform: translateY(-50%) scale(1.08);
+            background: rgba(34, 66, 54, 0.95);
         }
 
-        /* Skills */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .skill-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 20px;
-            border-radius: 12px;
-        }
-
-        .skill-box h4 {
-            font-size: 1.05rem;
-            margin-bottom: 6px;
-            color: #fb7185;
-        }
-
-        .skill-box p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-        }
-
-        /* Contact */
-        .contact-card {
-            background: linear-gradient(135deg, #131a2a, #1e1525);
-            border: 1px solid rgba(225, 29, 72, 0.3);
-            border-radius: 20px;
-            padding: 45px 25px;
-            text-align: center;
-        }
-
-        .contact-card h2 {
-            font-size: 2rem;
-            margin-bottom: 12px;
-        }
-
-        .contact-card p {
-            color: var(--text-secondary);
-            max-width: 550px;
-            margin: 0 auto 28px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn-whatsapp {
-            background: #16a34a;
-            color: #fff;
-        }
-
-        .btn-whatsapp:hover {
-            background: #15803d;
-            transform: translateY(-2px);
-        }
+        .lightbox-prev { left: 22px; }
+        .lightbox-next { right: 22px; }
 
         footer {
             text-align: center;
-            padding: 30px 0;
+            padding: 36px 0 28px;
             color: var(--text-secondary);
-            font-size: 0.88rem;
-            border-top: 1px solid var(--border);
-        }
-
-        @media (max-width: 640px) {
-            .nav-links a {
-                display: none;
-            }
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Abdo<span>Rizq</span></a>
-                <div class="nav-links">
-                    <a href="#projects" data-i18n="nav_projects">أعمالي</a>
-                    <a href="#skills" data-i18n="nav_skills">مهاراتي</a>
-                    <a href="#contact" data-i18n="nav_contact">تواصل معي</a>
-                    <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
-                </div>
-            </nav>
-        </div>
+        <nav>
+            <a href="#" class="logo">Abdo Rizq</a>
+            <div class="nav-pill">
+                <a href="#projects" class="active-link" data-i18n="nav_projects">أعمالي</a>
+                <a href="#gallery-2d" data-i18n="nav_gallery">مكتبة الـ 2D</a>
+                <a href="#about" data-i18n="nav_about">نبذة</a>
+                <a href="#contact" data-i18n="nav_contact">تواصل معي</a>
+            </div>
+            <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+        </nav>
     </header>
 
     <main>
         <!-- Hero -->
         <section class="hero">
             <div class="container">
-                <div class="badge" data-i18n="hero_badge">متاح لمشاريع العمل الحر • Available for Freelance</div>
-                <h1>
-                    <span data-i18n="hero_hi">أهلاً، أنا</span> <span>Abdo Rizq</span>
-                </h1>
+                <div class="badge" data-i18n="hero_badge">متاح لمشاريع العمل الحر</div>
+                <h1 data-i18n="hero_title">تصميم هادئ،<br>وأدوات تعمل بدقة.</h1>
                 <p data-i18n="hero_desc">
                     مصمم جرافيك ومحتوى إعلاني ومطور أدوات ويب تفاعلية. أساعد الشركات والمصانع على تحسين ظهورها بتصاميم بصرية جذابة، وأبني تطبيقات ويب عملية لحل المشكلات اليومية.
                 </p>
                 <div class="hero-btns">
-                    <a href="#projects" class="btn btn-primary" data-i18n="hero_btn_work">تصفح أعمالي</a>
-                    <a href="https://wa.me/201067102550" target="_blank" class="btn btn-outline" data-i18n="hero_btn_chat">تواصل عبر واتساب</a>
+                    <a href="#projects" class="btn btn-ivory" data-i18n="hero_btn_work">تصفح أعمالي</a>
+                    <a href="https://wa.me/201067102550" target="_blank" class="btn btn-ghost" data-i18n="hero_btn_chat">تواصل عبر واتساب</a>
                 </div>
             </div>
         </section>
 
-        <!-- Projects -->
+        <!-- Featured 3D Showcase Banner -->
+        <section class="featured-3d-section">
+            <div class="container">
+                <div class="featured-card">
+                    <div class="featured-info">
+                        <span class="mini-tag" data-i18n="tag_3d">مجسم 3D تفاعلي</span>
+                        <h2 data-i18n="p3d_title">تصميم وتجسيم أكياس التغليف</h2>
+                        <p data-i18n="p3d_desc">
+                            تصميم الوجهين الأمامي والخلفي لأكياس التعبئة الغذائية مع معاينة مجسمة تتيح تدوير المنتج 360° ومعاينة الأبعاد وبيانات التغذية والباركود.
+                        </p>
+
+                        <!-- أزرار التبديل بين الفراولة والبسلة -->
+                        <div class="pouch-switcher">
+                            <button type="button" onclick="switchPouch('pouch.glb', 'strawberry', this)" class="pouch-btn active-pouch" data-i18n="btn_strawberry">🍓 فراولة 1 كجم</button>
+                            <button type="button" onclick="switchPouch('peas_pouch.glb', 'peas', this)" class="pouch-btn" data-i18n="btn_peas">🟢 بسلة 400 جم</button>
+                        </div>
+
+                        <a href="https://wa.me/201067102550?text=مرحباً%20عبدو،%20حابب%20أستفسر%20عن%20تصميم%20تغليف%20ومجسمات%203D%20لمنتجاتي" target="_blank" class="btn btn-ghost" data-i18n="p3d_btn">اطلب تصميم عبوة لمنتجك</a>
+                    </div>
+
+                    <div class="viewer-stage">
+                        <button type="button" class="dim-toggle-btn" onclick="toggleDimensions()" data-i18n="btn_dims">📏 الأبعاد</button>
+                        <div id="dimOverlay" class="dim-overlay">
+                            <strong>أبعاد العبوة (1 كجم):</strong><br>
+                            • الارتفاع: 24 cm<br>
+                            • العرض: 17 cm<br>
+                            • العمق: 6 cm
+                        </div>
+                        <model-viewer
+                            id="pouchViewer"
+                            src="pouch.glb"
+                            alt="3D Pouch"
+                            camera-orbit="20deg 85deg auto"
+                            auto-rotate
+                            camera-controls
+                            shadow-intensity="1.4"
+                            touch-action="pan-y"
+                            style="width: 100%; height: 100%;">
+                        </model-viewer>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
         <section id="projects">
             <div class="container">
-                <div class="section-header">
+                <div class="section-top">
                     <h2 data-i18n="proj_title">معرض الأعمال والمشاريع</h2>
-                    <p data-i18n="proj_sub">نماذج مختارة من أعمالي في التصميم الدعائي، التغليف ثلاثي الأبعاد، وتطوير أدوات الويب</p>
-                </div>
-
-                <div class="tabs">
-                    <button class="tab-btn active" onclick="filterProjects('all', this)" data-i18n="tab_all">الكل</button>
-                    <button class="tab-btn" onclick="filterProjects('design', this)" data-i18n="tab_design">التصميم والتغليف 3D</button>
-                    <button class="tab-btn" onclick="filterProjects('web', this)" data-i18n="tab_web">تطبيقات الويب</button>
+                    <div class="filter-inline">
+                        <button class="tab-btn active" onclick="filterProjects('all', this)" data-i18n="tab_all">الكل</button>
+                        <button class="tab-btn" onclick="filterProjects('design', this)" data-i18n="tab_design">التصميم والتغليف 3D</button>
+                        <button class="tab-btn" onclick="filterProjects('web', this)" data-i18n="tab_web">تطبيقات الويب</button>
+                    </div>
                 </div>
 
                 <div class="projects-grid">
-                    <!-- Project 1: Interactive 3D Food Pouch -->
-                    <div class="project-card" data-category="design">
-                        <div class="project-thumb" style="height: 300px; background: radial-gradient(circle, #1e293b 0%, #0b0f19 100%); position: relative; overflow: hidden;">
-                            <span class="project-tag" data-i18n="tag_3d">مجسم 3D تفاعلي</span>
-                            <model-viewer
-                                src="pouch.glb"
-                                alt="3D Pouch"
-                                auto-rotate
-                                camera-controls
-                                shadow-intensity="1.5"
-                                touch-action="pan-y"
-                                style="width: 100%; height: 100%; position: absolute; top: 0; left: 0;"
-                                id="pouchViewer">
-
-                                <button class="dim-toggle-btn" onclick="toggleDimensions()" data-i18n="btn_dims">
-                                    📏 الأبعاد (Dimensions)
-                                </button>
-
-                                <div id="dimOverlay" class="dim-overlay" data-i18n="dims_info">
-                                    <strong>أبعاد العبوة (1 كجم):</strong><br>
-• الارتفاع: 24 cm<br>
-- العرض: 17 cm<br>
-- العمق: 6 cm
-                                </div>
-                            </model-viewer>
-                        </div>
-                        <div class="project-body">
-                            <h3 data-i18n="p3d_title">تصميم وتجسيم أكياس التغليف (3D Pouch)</h3>
-                            <p data-i18n="p3d_desc">
-                                تصميم الوجهين الأمامي والخلفي لأكياس التعبئة والتغليف الغذائية مع معاينة مجسمة ثلاثية الأبعاد تتيح للعميل تدوير المنتج 360° ومعاينة الأبعاد وبيانات التغذية والباركود بدقة.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-pill">3D GLB Model</span>
-                                <span class="tech-pill">Packaging Design</span>
-                                <span class="tech-pill">Interactive 360°</span>
-                            </div>
-                            <a href="https://wa.me/201067102550?text=مرحباً%20عبدو،%20حابب%20أستفسر%20عن%20تصميم%20تغليف%20ومجسمات%203D%20لمنتجاتي" target="_blank" class="project-link" data-i18n="p3d_btn">اطلب تصميم عبوة لمنتجك ↗</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Gallery Lightbox Card -->
-                    <div class="project-card" data-category="design" onclick="openLightbox(0)">
-                        <div class="project-thumb">
-                            <span class="project-tag" data-i18n="tag_design">معرض التصاميم</span>
-                            <img src="pouch_front.jpg" alt="Commercial Design" onerror="this.style.display='none';">
-                            <div class="thumb-overlay">
-                                <span class="gallery-indicator" data-i18n="btn_view_gallery">تصفح المعرض (2 تصاميم) 👁️</span>
+                    <!-- 1. دليل الحشرات -->
+                    <div class="project-card pop-card" data-category="web">
+                        <div class="card-visual">
+                            <img src="entomology_preview.jpg" alt="Entomology App" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div style="display:none; flex-direction:column; align-items:center; color:#8fa89e;">
+                                <span style="font-size:2.4rem;">🪲</span>
+                                <strong style="font-size:0.85rem; margin-top:6px;">Entomology Guide</strong>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 data-i18n="p1_title">تصاميم إعلانية للمصانع والشركات</h3>
-                            <p data-i18n="p1_desc">
-                                تصميم حملات بوسترات دعائية وتصاميم 3D CGI لمنتجات قطاع الصناعة والأغذية (الخضار، الفاكهة والعصائر) بهدف رفع التفاعل والوصول بهوية بصرية عصرية وجذابة.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-pill">Graphic Design</span>
-                                <span class="tech-pill">3D CGI Render</span>
-                                <span class="tech-pill">Social Media</span>
-                            </div>
-                            <button class="project-link" data-i18n="p1_btn">اضغط لتصفح المعرض ↗</button>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Entomology App -->
-                    <div class="project-card" data-category="web">
-                        <div class="project-thumb">
-                            <span class="project-tag" data-i18n="tag_web">تطبيق ويب حي</span>
-                            <div class="thumb-placeholder">
-                                <span>🪲</span>
-                                <small>Interactive Web App</small>
-                            </div>
-                        </div>
-                        <div class="project-body">
+                        <div class="card-body">
+                            <span class="card-category" data-i18n="tag_web">تطبيق ويب</span>
                             <h3 data-i18n="p2_title">دليل الحشرات الاقتصادية التفاعلي</h3>
-                            <p data-i18n="p2_desc">
-                                تطبيق ويب تفاعلي متكامل لتصنيف الآفات الزراعية مع صور عالية الدقة مدمجة، ونظام نطق صوتي تلقائي للأسماء العلمية، واختبارات مراجعة سريعة تعمل على الهاتف والكمبيوتر.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML / CSS / JS</span>
-                                <span class="tech-pill">Python Automation</span>
-                                <span class="tech-pill">Web Speech API</span>
-                            </div>
-                            <a href="https://abdorizq.github.io/entomology-app/" target="_blank" class="project-link" data-i18n="p2_btn">معاينة التطبيق مباشرة ↗</a>
+                            <p data-i18n="p2_desc">تصنيف الآفات الزراعية مع صور عالية الدقة، نطق صوتي للأسماء العلمية، واختبارات مراجعة.</p>
+                            <a href="https://abdorizq.github.io/entomology-app/" target="_blank" class="card-action" data-i18n="p2_btn">معاينة التطبيق ↗</a>
                         </div>
                     </div>
 
-                    <!-- Project 4: Pesticide Tool -->
-                    <div class="project-card" data-category="web">
-                        <div class="project-thumb">
-                            <span class="project-tag" data-i18n="tag_tool">أداة برمجية</span>
-                            <div class="thumb-placeholder">
-                                <span>🧪</span>
-                                <small>Python & Data Tool</small>
+                    <!-- 2. منظومة حساب المبيدات -->
+                    <div class="project-card pop-card" data-category="web">
+                        <div class="card-visual">
+                            <div class="code-preview">
+                                <div>
+                                    <span class="kw">def</span> <span class="fn">dose</span>(pest, area):<br>
+                                    &nbsp;&nbsp;row = db[pest]<br>
+                                    &nbsp;&nbsp;<span class="kw">return</span> row.rate * area
+                                </div>
                             </div>
                         </div>
-                        <div class="project-body">
+                        <div class="card-body">
+                            <span class="card-category" data-i18n="tag_tool">أداة برمجية</span>
                             <h3 data-i18n="p3_title">منظومة حساب وتوصيات المبيدات</h3>
-                            <p data-i18n="p3_desc">
-                                أداة برمجية بلغة Python وواجهة ويب للبحث في قواعد بيانات المبيدات الزراعية وحساب الجرعات بدقة لربط الآفة بالمبيد المناسب وطريقة المكافحة الفعالة.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-pill">Python</span>
-                                <span class="tech-pill">CSV Data</span>
-                                <span class="tech-pill">Web UI</span>
-                            </div>
-                            <a href="https://github.com/AbdoRizq" target="_blank" class="project-link" data-i18n="p3_btn">تصفح حساب GitHub ↗</a>
+                            <p data-i18n="p3_desc">أداة بلغة Python وواجهة ويب للبحث في قواعد بيانات المبيدات وحساب الجرعات بدقة.</p>
+                            <a href="https://github.com/AbdoRizq" target="_blank" class="card-action" data-i18n="p3_btn">تصفح الكود ↗</a>
                         </div>
                     </div>
 
-                    <!-- Project 5: Business Dashboard -->
-                    <div class="project-card" data-category="web">
-                        <div class="project-thumb">
-                            <span class="project-tag" data-i18n="tag_web">تطبيق ويب حي</span>
-                            <div class="thumb-placeholder">
-                                <span>📊</span>
-                                <small>Admin & Finance Dashboard</small>
+                    <!-- 3. لوحة تحكم BizPulse -->
+                    <div class="project-card pop-card" data-category="web">
+                        <div class="card-visual">
+                            <img src="bizpulse_preview.jpg" alt="BizPulse" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="chart-preview" style="display:none;">
+                                <div class="chart-bars">
+                                    <div class="bar" style="height: 85%;"></div>
+                                    <div class="bar alt" style="height: 45%;"></div>
+                                    <div class="bar muted" style="height: 60%;"></div>
+                                    <div class="bar" style="height: 95%;"></div>
+                                </div>
                             </div>
                         </div>
-                        <div class="project-body">
-                            <h3 data-i18n="p4_title">لوحة تحكم وإدارة المبيعات (BizPulse)</h3>
-                            <p data-i18n="p4_desc">
-                                نظام ويب تفاعلي للشركات والمتاجر لمتابعة الإيرادات والمصروفات وصافي الأرباح لحظياً مع رسوم بيانية حية، حفظ محلي للبيانات، وتصدير تقارير Excel/CSV.
-                            </p>
-                            <div class="project-tech">
-                                <span class="tech-pill">JavaScript ES6</span>
-                                <span class="tech-pill">Chart.js</span>
-                                <span class="tech-pill">LocalStorage & CSV</span>
-                            </div>
-                            <a href="dashboard1/index.html" target="_blank" class="project-link" data-i18n="p4_btn">تجربة لوحة التحكم مباشرة ↗</a>
+                        <div class="card-body">
+                            <span class="card-category" data-i18n="tag_web">تطبيق ويب</span>
+                            <h3 data-i18n="p4_title">لوحة تحكم المبيعات (BizPulse)</h3>
+                            <p data-i18n="p4_desc">متابعة الإيرادات والمصروفات وصافي الأرباح لحظياً مع رسوم بيانية حية وتصدير CSV.</p>
+                            <a href="dashboard1/index.html" target="_blank" class="card-action" data-i18n="p4_btn">تجربة اللوحة ↗</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Lightbox -->
-        <div id="lightbox" class="lightbox" onclick="closeLightboxOverlay(event)">
-            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-            <button class="lightbox-nav lightbox-prev" onclick="prevImg()">&lsaquo;</button>
-            <div class="lightbox-content">
-                <div class="lightbox-img-wrapper">
-                    <img id="lightboxImg" class="lightbox-img" src="" alt="Gallery Image">
-                </div>
-                <div class="lightbox-caption">
-                    <h4 id="lightboxTitle"></h4>
-                    <p id="lightboxDesc"></p>
-                </div>
-            </div>
-            <button class="lightbox-nav lightbox-next" onclick="nextImg()">&rsaquo;</button>
-        </div>
-
-        <!-- Skills -->
-        <section id="skills">
+        <!-- مكتبة تصاميم الـ 2D -->
+        <section id="gallery-2d">
             <div class="container">
-                <div class="section-header">
-                    <h2 data-i18n="skills_title">المهارات والأدوات</h2>
-                    <p data-i18n="skills_sub">المجالات والتقنيات التي أستخدمها في تنفيذ المشاريع</p>
+                <div class="section-top">
+                    <div>
+                        <h2 data-i18n="g2d_title">مكتبة تصاميم الـ 2D والهوية البصرية</h2>
+                        <p data-i18n="g2d_sub">ملفات الطباعة المسطحة لأغلفة المنتجات (اضغط على أي تصميم للمعاينة)</p>
+                    </div>
                 </div>
-                <div class="skills-grid">
-                    <div class="skill-box">
-                        <h4 data-i18n="s1_title">التصميم الجرافيكي والتغليف 3D</h4>
-                        <p data-i18n="s1_desc">تصميم بوسترات السوشيال ميديا، عبوات المنتجات، وعرض المجسمات التفاعلية 360 درجة.</p>
+
+                <div class="gallery-2d-grid">
+                    <div class="design-2d-card pop-card" onclick="openLightbox(0)">
+                        <img src="pouch_front_clean.jpg" alt="فراولة أمامي" onerror="this.src='pouch_front.jpg';">
+                        <div class="design-2d-info">
+                            <span>2D Print • Front</span>
+                            <h4 data-i18n="g2d_item1_t">فراولة مجمدة 1 كجم (وش)</h4>
+                        </div>
                     </div>
-                    <div class="skill-box">
-                        <h4 data-i18n="s2_title">تطوير صفحات وتطبيقات الويب</h4>
-                        <p data-i18n="s2_desc">بناء مواقع تعريفية وتطبيقات ويب تفاعلية سريعة ومتجاوبة باستخدام HTML و CSS و JavaScript.</p>
+
+                    <div class="design-2d-card pop-card" onclick="openLightbox(1)">
+                        <img src="pouch_back_clean.jpg" alt="فراولة خلفي" onerror="this.src='pouch_back.jpg';">
+                        <div class="design-2d-info">
+                            <span>2D Print • Back</span>
+                            <h4 data-i18n="g2d_item2_t">فراولة مجمدة 1 كجم (ضهر)</h4>
+                        </div>
                     </div>
-                    <div class="skill-box">
-                        <h4 data-i18n="s3_title">الأتمتة والبرمجة بـ Python</h4>
-                        <p data-i18n="s3_desc">كتابة سكريبتات لمعالجة البيانات، توليد مجسمات 3D، وسحب وضغط الصور تلقائياً.</p>
+
+                    <div class="design-2d-card pop-card" onclick="openLightbox(2)">
+                        <img src="peas_front.jpg" alt="بسلة أمامي">
+                        <div class="design-2d-info">
+                            <span>2D Print • Front</span>
+                            <h4 data-i18n="g2d_item3_t">بسلة خضراء 400 جم (وش)</h4>
+                        </div>
                     </div>
-                    <div class="skill-box">
-                        <h4 data-i18n="s4_title">توظيف الذكاء الاصطناعي</h4>
-                        <p data-i18n="s4_desc">دمج أدوات AI الحديثة لتسريع الإنتاج الإبداعي والبرمجي بأعلى جودة ممكنة.</p>
+
+                    <div class="design-2d-card pop-card" onclick="openLightbox(3)">
+                        <img src="peas_back.jpg" alt="بسلة خلفي">
+                        <div class="design-2d-info">
+                            <span>2D Print • Back</span>
+                            <h4 data-i18n="g2d_item4_t">بسلة خضراء 400 جم (ضهر)</h4>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact -->
-        <section id="contact">
+        <!-- نبذة عني -->
+        <section id="about">
             <div class="container">
-                <div class="contact-card">
-                    <h2 data-i18n="contact_title">هل لديك مشروع أو فكرة تريد تنفيذها؟</h2>
-                    <p data-i18n="contact_desc">
-                        سواء كنت تبحث عن تصميمات إعلانية وتغليف 3D لشركتك أو مصنعك، أو أداة ويب مخصصة، يسعدني تواصلك معي في أي وقت.
-                    </p>
-                    <div class="contact-links">
-                        <a href="https://wa.me/201067102550" target="_blank" class="btn btn-whatsapp" data-i18n="btn_wa">واتساب: 01067102550</a>
-                        <a href="mailto:abdo.havez.gaber.rizq123@gmail.com" class="btn btn-primary" data-i18n="btn_email">إرسال بريد إلكتروني</a>
-                        <a href="https://github.com/AbdoRizq" target="_blank" class="btn btn-outline">GitHub</a>
+                <div class="about-card">
+                    <div class="about-text">
+                        <h2 data-i18n="about_title">نبذة عني</h2>
+                        <p data-i18n="about_desc">
+                            طالب في كلية الزراعة جامعة دمنهور، وأعمل مع مصانع التعبئة والتغليف. أجمع بين فهم قطاع الأغذية والزراعة وبين التصميم الجرافيكي والبرمجة لبناء حلول بصرية ورقمية عملية.
+                        </p>
+                    </div>
+                    <div class="avatar-circle">
+                        <img src="profile.jpg" alt="Abdo Rizq" onerror="this.style.display='none'; this.parentElement.textContent='Abdo Rizq';">
+                    </div>
+                </div>
+
+                <!-- التواصل -->
+                <div id="contact" class="contact-box">
+                    <h3 data-i18n="contact_title">هل لديك مشروع أو فكرة تريد تنفيذها؟</h3>
+                    <p data-i18n="contact_desc">تواصل معي مباشرة لتصميم عبوات 3D، بوسترات دعائية، أو تطوير أداة ويب مخصصة.</p>
+                    <div class="hero-btns">
+                        <a href="https://wa.me/201067102550" target="_blank" class="btn btn-ivory" data-i18n="btn_wa">واتساب: 01067102550</a>
+                        <a href="mailto:abdo.havez.gaber.rizq123@gmail.com" class="btn btn-ghost" data-i18n="btn_email">إرسال بريد إلكتروني</a>
+                        <a href="https://github.com/AbdoRizq" target="_blank" class="btn btn-ghost">GitHub</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" onclick="prevImg()">&lsaquo;</button>
+        <img id="lightboxImg" class="lightbox-img" src="" alt="Preview">
+        <div class="lightbox-caption">
+            <h4 id="lightboxTitle"></h4>
+            <p id="lightboxDesc"></p>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" onclick="nextImg()">&rsaquo;</button>
+    </div>
 
     <footer>
         <div class="container">
@@ -895,22 +1029,38 @@
     <script>
         const gallery = [
             {
-                img: "pouch_front.jpg",
-                titleAr: "الوجه الأمامي لتصميم كيس الفراولة المجمدة",
-                descAr: "تصميم واجهة كيس التغليف بهوية بصرية عصرية تعكس الطزاجة والطبيعة مع النافذة الشفافة وتوضيح الوزن الصافي.",
-                titleEn: "Frozen Strawberries Pouch — Front Design",
-                descEn: "Modern front packaging design highlighting freshness and natural quality with a clear window and net weight."
+                img: "pouch_front_clean.jpg",
+                titleAr: "فراولة مجمدة 1 كجم — الواجهة الأمامية",
+                descAr: "تصميم واجهة كيس التغليف بهوية بصرية عصرية تعكس الطزاجة مع النافذة الشفافة وتوضيح الوزن الصافي.",
+                titleEn: "Frozen Strawberries 1 kg — Front",
+                descEn: "Modern front packaging layout highlighting freshness with a clear product window."
             },
             {
-                img: "pouch_back.jpg",
-                titleAr: "الوجه الخلفي لتصميم كيس الفراولة المجمدة",
-                descAr: "تصميم الظهر متضمناً القيمة الغذائية، طريقة التخزين، الشهادات، بلد المنشأ مصر، الباركود وبيانات التواصل.",
-                titleEn: "Frozen Strawberries Pouch — Back Design",
-                descEn: "Back packaging layout featuring nutrition facts, storage instructions, certifications, origin, barcode, and contact info."
+                img: "pouch_back_clean.jpg",
+                titleAr: "فراولة مجمدة 1 كجم — الواجهة الخلفية",
+                descAr: "تصميم الظهر متضمناً القيمة الغذائية، طريقة التخزين، الشهادات، والباركود.",
+                titleEn: "Frozen Strawberries 1 kg — Back",
+                descEn: "Back packaging design featuring nutrition facts, storage guide, and barcode."
+            },
+            {
+                img: "peas_front.jpg",
+                titleAr: "بسلة خضراء مجمدة 400 جم — الواجهة الأمامية",
+                descAr: "تصميم عبوة بسلة مجمدة بتدرجات الأخضر الزمردي وإبراز الوزن الصافي 400 جرام.",
+                titleEn: "Frozen Green Peas 400g — Front",
+                descEn: "Emerald green packaging front layout for GreenVale frozen peas."
+            },
+            {
+                img: "peas_back.jpg",
+                titleAr: "بسلة خضراء مجمدة 400 جم — الواجهة الخلفية",
+                descAr: "الواجهة الخلفية شاملة جدول الحقائق التغذوية، الحفظ عند -18°C، والباركود.",
+                titleEn: "Frozen Green Peas 400g — Back",
+                descEn: "Back print file featuring Nutrition Facts table, -18°C storage icon, and barcode."
             }
         ];
 
         let currentImgIdx = 0;
+        let currentPouchType = 'strawberry';
+        let currentLang = 'ar';
 
         function openLightbox(idx) {
             currentImgIdx = idx;
@@ -920,10 +1070,6 @@
 
         function closeLightbox() {
             document.getElementById('lightbox').classList.remove('active');
-        }
-
-        function closeLightboxOverlay(e) {
-            if (e.target.id === 'lightbox') closeLightbox();
         }
 
         function prevImg() {
@@ -943,151 +1089,199 @@
             document.getElementById('lightboxDesc').textContent = currentLang === 'ar' ? item.descAr : item.descEn;
         }
 
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevImg();
+            if (e.key === 'ArrowRight') nextImg();
+        });
+
         function toggleDimensions() {
             const overlay = document.getElementById('dimOverlay');
-            overlay.style.display = overlay.style.display === 'none' || overlay.style.display === '' ? 'block' : 'none';
+            overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function updateDimensionsText() {
+            const overlay = document.getElementById('dimOverlay');
+            if (currentPouchType === 'peas') {
+                overlay.innerHTML = currentLang === 'ar'
+                    ? "<strong>أبعاد العبوة (400 جم):</strong><br>• الارتفاع: 17.5 cm<br>• العرض: 15.5 cm<br>• العمق: 3.6 cm"
+                    : "<strong>Dimensions (400g):</strong><br>• Height: 17.5 cm<br>• Width: 15.5 cm<br>• Depth: 3.6 cm";
+            } else {
+                overlay.innerHTML = currentLang === 'ar'
+                    ? "<strong>أبعاد العبوة (1 كجم):</strong><br>• الارتفاع: 24 cm<br>• العرض: 17 cm<br>• العمق: 6 cm"
+                    : "<strong>Dimensions (1 kg):</strong><br>• Height: 24 cm<br>• Width: 17 cm<br>• Depth: 6 cm";
+            }
+        }
+
+        function switchPouch(modelFile, type, activeBtn) {
+            currentPouchType = type;
+            document.getElementById('pouchViewer').setAttribute('src', modelFile);
+            document.querySelectorAll('.pouch-btn').forEach(btn => btn.classList.remove('active-pouch'));
+            activeBtn.classList.add('active-pouch');
+            updateDimensionsText();
+        }
+
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+            });
         }
 
         const translations = {
             ar: {
                 nav_projects: "أعمالي",
-                nav_skills: "مهاراتي",
+                nav_gallery: "مكتبة الـ 2D",
+                nav_about: "نبذة",
                 nav_contact: "تواصل معي",
-                hero_badge: "متاح لمشاريع العمل الحر • Available for Freelance",
-                hero_hi: "أهلاً، أنا",
+                hero_badge: "متاح لمشاريع العمل الحر",
+                hero_title: "تصميم هادئ،\nوأدوات تعمل بدقة.",
                 hero_desc: "مصمم جرافيك ومحتوى إعلاني ومطور أدوات ويب تفاعلية. أساعد الشركات والمصانع على تحسين ظهورها بتصاميم بصرية جذابة، وأبني تطبيقات ويب عملية لحل المشكلات اليومية.",
                 hero_btn_work: "تصفح أعمالي",
                 hero_btn_chat: "تواصل عبر واتساب",
+                tag_3d: "مجسم 3D تفاعلي",
+                p3d_title: "تصميم وتجسيم أكياس التغليف",
+                p3d_desc: "تصميم الوجهين الأمامي والخلفي لأكياس التعبئة الغذائية مع معاينة مجسمة تتيح تدوير المنتج 360° ومعاينة الأبعاد وبيانات التغذية والباركود.",
+                btn_strawberry: "🍓 فراولة 1 كجم",
+                btn_peas: "🟢 بسلة 400 جم",
+                p3d_btn: "اطلب تصميم عبوة لمنتجك",
+                btn_dims: "📏 الأبعاد",
                 proj_title: "معرض الأعمال والمشاريع",
-                proj_sub: "نماذج مختارة من أعمالي في التصميم الدعائي، التغليف ثلاثي الأبعاد، وتطوير أدوات الويب",
                 tab_all: "الكل",
                 tab_design: "التصميم والتغليف 3D",
                 tab_web: "تطبيقات الويب",
-                tag_3d: "مجسم 3D تفاعلي",
-                btn_dims: "📏 الأبعاد (Dimensions)",
-                dims_info: "<strong>أبعاد العبوة (1 كجم):</strong><br>• الارتفاع: 24 cm<br>• العرض: 17 cm<br>• العمق: 6 cm",
-                p3d_title: "تصميم وتجسيم أكياس التغليف (3D Pouch)",
-                p3d_desc: "تصميم الوجهين الأمامي والخلفي لأكياس التعبئة والتغليف الغذائية مع معاينة مجسمة ثلاثية الأبعاد تتيح للعميل تدوير المنتج 360° ومعاينة الأبعاد وبيانات التغذية والباركود بدقة.",
-                p3d_btn: "اطلب تصميم عبوة لمنتجك ↗",
-                tag_design: "معرض التصاميم",
-                btn_view_gallery: "تصفح المعرض (2 تصاميم) 👁️",
-                tag_web: "تطبيق ويب حي",
+                tag_web: "تطبيق ويب",
                 tag_tool: "أداة برمجية",
-                p1_title: "تصاميم إعلانية للمصانع والشركات",
-                p1_desc: "تصميم حملات بوسترات دعائية وتصاميم 3D CGI لمنتجات قطاع الصناعة والأغذية (الخضار، الفاكهة والعصائر) بهدف رفع التفاعل والوصول بهوية بصرية عصرية وجذابة.",
-                p1_btn: "اضغط لتصفح المعرض ↗",
                 p2_title: "دليل الحشرات الاقتصادية التفاعلي",
-                p2_desc: "تطبيق ويب تفاعلي متكامل لتصنيف الآفات الزراعية مع صور عالية الدقة مدمجة، ونظام نطق صوتي تلقائي للأسماء العلمية، واختبارات مراجعة سريعة تعمل على الهاتف والكمبيوتر.",
-                p2_btn: "معاينة التطبيق مباشرة ↗",
+                p2_desc: "تصنيف الآفات الزراعية مع صور عالية الدقة، نطق صوتي للأسماء العلمية، واختبارات مراجعة.",
+                p2_btn: "معاينة التطبيق ↗",
                 p3_title: "منظومة حساب وتوصيات المبيدات",
-                p3_desc: "أداة برمجية بلغة Python وواجهة ويب للبحث في قواعد بيانات المبيدات الزراعية وحساب الجرعات بدقة لربط الآفة بالمبيد المناسب وطريقة المكافحة الفعالة.",
-                p3_btn: "تصفح حساب GitHub ↗",
-                skills_title: "المهارات والأدوات",
-                skills_sub: "المجالات والتقنيات التي أستخدمها في تنفيذ المشاريع",
-                s1_title: "التصميم الجرافيكي والتغليف 3D",
-                s1_desc: "تصميم بوسترات السوشيال ميديا، عبوات المنتجات، وعرض المجسمات التفاعلية 360 درجة.",
-                s2_title: "تطوير صفحات وتطبيقات الويب",
-                s2_desc: "بناء مواقع تعريفية وتطبيقات ويب تفاعلية سريعة ومتجاوبة باستخدام HTML و CSS و JavaScript.",
-                s3_title: "الأتمتة والبرمجة بـ Python",
-                s3_desc: "كتابة سكريبتات لمعالجة البيانات، توليد مجسمات 3D، وسحب وضغط الصور تلقائياً.",
-                s4_title: "توظيف الذكاء الاصطناعي",
-                s4_desc: "دمج أدوات AI الحديثة لتسريع الإنتاج الإبداعي والبرمجي بأعلى جودة ممكنة.",
+                p3_desc: "أداة بلغة Python وواجهة ويب للبحث في قواعد بيانات المبيدات وحساب الجرعات بدقة.",
+                p3_btn: "تصفح الكود ↗",
+                p4_title: "لوحة تحكم المبيعات (BizPulse)",
+                p4_desc: "متابعة الإيرادات والمصروفات وصافي الأرباح لحظياً مع رسوم بيانية حية وتصدير CSV.",
+                p4_btn: "تجربة اللوحة ↗",
+                g2d_title: "مكتبة تصاميم الـ 2D والهوية البصرية",
+                g2d_sub: "ملفات الطباعة المسطحة لأغلفة المنتجات (اضغط على أي تصميم للمعاينة)",
+                g2d_item1_t: "فراولة مجمدة 1 كجم (وش)",
+                g2d_item2_t: "فراولة مجمدة 1 كجم (ضهر)",
+                g2d_item3_t: "بسلة خضراء 400 جم (وش)",
+                g2d_item4_t: "بسلة خضراء 400 جم (ضهر)",
+                about_title: "نبذة عني",
+                about_desc: "طالب في كلية الزراعة جامعة دمنهور، وأعمل مع مصانع التعبئة والتغليف. أجمع بين فهم قطاع الأغذية والزراعة وبين التصميم الجرافيكي والبرمجة لبناء حلول بصرية ورقمية عملية.",
                 contact_title: "هل لديك مشروع أو فكرة تريد تنفيذها؟",
-                contact_desc: "سواء كنت تبحث عن تصميمات إعلانية وتغليف 3D لشركتك أو مصنعك، أو أداة ويب مخصصة، يسعدني تواصلك معي في أي وقت.",
+                contact_desc: "تواصل معي مباشرة لتصميم عبوات 3D، بوسترات دعائية، أو تطوير أداة ويب مخصصة.",
                 btn_wa: "واتساب: 01067102550",
-                btn_email: "إرسال بريد إلكتروني",
-                p4_title: "لوحة تحكم وإدارة المبيعات (BizPulse)",
-                p4_desc: "نظام ويب تفاعلي للشركات والمتاجر لمتابعة الإيرادات والمصروفات وصافي الأرباح لحظياً مع رسوم بيانية حية، حفظ محلي للبيانات، وتصدير تقارير Excel/CSV.",
-                p4_btn: "تجربة لوحة التحكم مباشرة ↗"
+                btn_email: "إرسال بريد إلكتروني"
             },
             en: {
-                nav_projects: "Projects",
-                nav_skills: "Skills",
+                nav_projects: "Work",
+                nav_gallery: "2D Library",
+                nav_about: "About",
                 nav_contact: "Contact",
-                hero_badge: "Available for Freelance Projects",
-                hero_hi: "Hi, I'm",
-                hero_desc: "Graphic & Promotional Designer and Interactive Web Tools Developer. I help companies and factories boost their visual presence with engaging ads and build practical web applications.",
-                hero_btn_work: "View My Work",
+                hero_badge: "Available for Freelance",
+                hero_title: "Calm Design,\nPrecision-Built Tools.",
+                hero_desc: "Graphic & Promotional Designer and Interactive Web Tools Developer. Helping companies and factories elevate their visual identity and build practical web tools.",
+                hero_btn_work: "View Work",
                 hero_btn_chat: "Chat on WhatsApp",
-                proj_title: "Featured Projects",
-                proj_sub: "Selected works in promotional design, interactive 3D packaging, and web tools development",
-                tab_all: "All",
-                tab_design: "Design & 3D Packaging",
-                tab_web: "Web Apps",
                 tag_3d: "Interactive 3D Model",
+                p3d_title: "3D Packaging Pouch Design",
+                p3d_desc: "Front and back food packaging layouts with a 360° interactive 3D preview to inspect dimensions, nutrition facts, and barcodes.",
+                btn_strawberry: "🍓 Strawberry 1kg",
+                btn_peas: "🟢 Peas 400g",
+                p3d_btn: "Request Custom Packaging",
                 btn_dims: "📏 Dimensions",
-                dims_info: "<strong>Pouch Dimensions (1 kg):</strong><br>• Height: 24 cm<br>• Width: 17 cm<br>• Depth: 6 cm",
-                p3d_title: "3D Food Packaging Pouch Design",
-                p3d_desc: "Full front and back packaging design for food pouches with an interactive 3D model viewer allowing clients to rotate 360° and inspect dimensions, nutrition facts, and barcodes.",
-                p3d_btn: "Request Custom Packaging ↗",
-                tag_design: "Gallery",
-                btn_view_gallery: "View Gallery (2 Designs) 👁️",
-                tag_web: "Live Web App",
+                proj_title: "Featured Projects",
+                tab_all: "All",
+                tab_design: "3D & Design",
+                tab_web: "Web Apps",
+                tag_web: "Web App",
                 tag_tool: "Software Tool",
-                p1_title: "Promotional Designs for Factories & Companies",
-                p1_desc: "Created promotional poster campaigns and 3D CGI visuals for the industrial and food sectors (produce and fresh juices) to boost social media reach with modern visual identities.",
-                p1_btn: "Open Image Gallery ↗",
-                p2_title: "Interactive Economic Entomology Guide",
-                p2_desc: "A standalone interactive web application classifying agricultural pests with embedded photos, automated scientific name text-to-speech pronunciation, and quick revision quizzes.",
-                p2_btn: "Open Live App ↗",
-                p3_title: "Pesticide Dosage & Recommendation System",
-                p3_desc: "A Python-powered tool and web interface to search agricultural pesticide databases, calculate accurate dosages, and match pests with effective control methods.",
-                p3_btn: "View on GitHub ↗",
-                skills_title: "Skills & Tools",
-                skills_sub: "Core domains and technologies I use to deliver results",
-                s1_title: "Graphic Design & 3D Packaging",
-                s1_desc: "Crafting social media posters, product packaging, and interactive 360° 3D product showcases.",
-                s2_title: "Web Development",
-                s2_desc: "Building fast, responsive landing pages and interactive web tools using HTML, CSS, and JavaScript.",
-                s3_title: "Python Automation",
-                s3_desc: "Writing Python scripts for data processing, 3D mesh generation, and automated image compression.",
-                s4_title: "AI-Assisted Workflows",
-                s4_desc: "Leveraging modern AI tools to accelerate creative design and technical development.",
-                contact_title: "Have a project or idea in mind?",
-                contact_desc: "Whether you need eye-catching promotional designs and 3D packaging for your company or factory, or a custom web tool, feel free to reach out anytime.",
+                p2_title: "Economic Entomology Guide",
+                p2_desc: "Agricultural pest classification with high-res photos, scientific audio pronunciation, and quizzes.",
+                p2_btn: "Open App ↗",
+                p3_title: "Pesticide Dosage Calculator",
+                p3_desc: "Python-powered tool and web UI to search pesticide databases and compute accurate dosages.",
+                p3_btn: "View Code ↗",
+                p4_title: "Sales Dashboard (BizPulse)",
+                p4_desc: "Real-time revenue, expense, and net profit tracking with dynamic charts and CSV export.",
+                p4_btn: "Launch Dashboard ↗",
+                g2d_title: "2D Print & Packaging Library",
+                g2d_sub: "Flat production-ready packaging print files (click any card to preview)",
+                g2d_item1_t: "Frozen Strawberries 1 kg (Front)",
+                g2d_item2_t: "Frozen Strawberries 1 kg (Back)",
+                g2d_item3_t: "Frozen Green Peas 400g (Front)",
+                g2d_item4_t: "Frozen Green Peas 400g (Back)",
+                about_title: "About Me",
+                about_desc: "Agriculture student at Damanhour University working alongside packaging factories. Combining food & agri-sector insight with graphic design and web development.",
+                contact_title: "Have a project in mind?",
+                contact_desc: "Reach out directly for 3D packaging mockups, promotional campaigns, or custom web tools.",
                 btn_wa: "WhatsApp: 01067102550",
-                btn_email: "Send an Email",
-                p4_title: "Sales & Expense Admin Dashboard (BizPulse)",
-                p4_desc: "Interactive business web dashboard to track revenue, expenses, and net profit in real time with dynamic charts, local storage persistence, and CSV export.",
-                p4_btn: "Launch Live Dashboard ↗"
+                btn_email: "Send Email"
             }
         };
-
-        let currentLang = 'ar';
 
         function toggleLanguage() {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
             document.documentElement.lang = currentLang;
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'English' : 'عربي';
+            document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[currentLang][key]) {
-                    if (key === 'dims_info') {
-                        el.innerHTML = translations[currentLang][key];
+                    if (key === 'hero_title') {
+                        el.innerHTML = translations[currentLang][key].replace('\n', '<br>');
                     } else {
                         el.textContent = translations[currentLang][key];
                     }
                 }
             });
 
+            updateDimensionsText();
             if (document.getElementById('lightbox').classList.contains('active')) {
                 updateLightboxContent();
             }
         }
 
-        function filterProjects(category, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        // Interactive Pop & Mobile Scroll Spotlight
+        const popTargets = document.querySelectorAll('.pop-card');
 
-            document.querySelectorAll('.project-card').forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+        popTargets.forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('is-touched');
+            }, { passive: true });
+
+            card.addEventListener('touchend', () => {
+                card.classList.remove('is-touched');
             });
+
+            card.addEventListener('touchcancel', () => {
+                card.classList.remove('is-touched');
+            });
+        });
+
+        const isMobileTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        if (isMobileTouch && 'IntersectionObserver' in window) {
+            const focusObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-focus');
+                        } else {
+                            entry.target.classList.remove('in-focus');
+                        }
+                    });
+                },
+                {
+                    root: null,
+                    rootMargin: '-25% 0px -25% 0px',
+                    threshold: 0.2
+                }
+            );
+            popTargets.forEach(el => focusObserver.observe(el));
         }
     </script>
 </body>
